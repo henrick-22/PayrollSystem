@@ -1,0 +1,20 @@
+CREATE TABLE employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone_number VARCHAR(20) DEFAULT NULL,
+    birth_date DATE NOT NULL,
+    hire_date DATE NOT NULL,
+    separation_date DATE DEFAULT NULL,
+    salary DECIMAL(10, 2) NOT NULL,
+    address TEXT DEFAULT NULL,
+    emergency_contact_name VARCHAR(100) DEFAULT NULL,
+    emergency_contact_number VARCHAR(20) DEFAULT NULL,
+    department_id INT DEFAULT NULL,
+    position_id INT DEFAULT NULL,
+    gender_id INT DEFAULT NULL,
+    active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
