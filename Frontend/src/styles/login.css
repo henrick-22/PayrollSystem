@@ -1,0 +1,26 @@
+body {
+    background: linear-gradient(135deg, #0d6efd, #5b8def);
+}
+
+.card {
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+}
+
+.form-control {
+    height: 48px;
+}
+
+.input-group-text {
+    background: white;
+}
+
+.btn-primary {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    transition: 0.2s;
+}
