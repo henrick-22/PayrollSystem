@@ -1,0 +1,14 @@
+INSERT INTO users (
+    username,
+    email,
+    password_hash,
+    role_id,
+    active
+)
+VALUES (
+    'admin',
+    'admin@payrollsystem.local',
+    '$2b$10$YYxG1BjaHBJR9BavVBqJduMwjiCUY8pDNvVDqsYSP0JBNb6Dn3bjO',
+    1,
+    1
+);
