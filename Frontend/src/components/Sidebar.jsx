@@ -7,12 +7,13 @@ import {
     FileBarGraph,
     Gear,
     ChevronDown,
-    ChevronRight
+    ChevronRight,
+    List
 } from "react-bootstrap-icons";
 
 import "../styles/sidebar.css";
 
-function Sidebar() {
+function Sidebar({ collapsed, setCollapsed }) {
 
     const [openHR, setOpenHR] = useState(false);
     const [openAttendance, setOpenAttendance] = useState(false);
@@ -22,11 +23,22 @@ function Sidebar() {
 
     return (
 
-        <div className="sidebar">
+        <div className={`sidebar ${collapsed ? "collapsed" : ""}`}>
 
-            <h3 className="logo">
-                Payroll System
-            </h3>
+            <div className="sidebar-header">
+
+                <h3 className="logo">
+                    Payroll System
+                </h3>
+
+                <button
+                    className="toggle-btn"
+                    onClick={() => setCollapsed(!collapsed)}
+                >
+                    <List />
+                </button>
+
+            </div>
 
             <ul>
 

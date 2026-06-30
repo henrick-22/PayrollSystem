@@ -10,13 +10,19 @@
 
     padding:20px;
 
+    transition:all .3s ease;
+
+    overflow:hidden;
+
 }
 
 .logo{
 
     text-align:center;
 
-    margin-bottom:30px;
+    margin:0;
+
+    font-size:22px;
 
 }
 
@@ -73,5 +79,65 @@ small{
     color:#adb5bd;
 
     font-weight:bold;
+
+}
+
+/* ===== Toggle Button ===== */
+
+.sidebar-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.toggle-btn{
+
+    width:40px;
+
+    height:40px;
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ===== Collapse ===== */
+
+.sidebar.collapsed{
+
+    width:50px;
+
+    padding:10px;
+
+}
+
+.sidebar.collapsed .logo{
+
+    display:none;
+
+}
+
+.sidebar.collapsed ul{
+
+    display:none;
 
 }

@@ -33,7 +33,8 @@ exports.login = async ({ username, password }) => {
         {
             id: user.id,
             username: user.username,
-            role_id: user.role_id
+            role_id: user.role_id,
+            role_name: user.role_name
         },
         process.env.JWT_SECRET,
         {
@@ -49,7 +50,8 @@ exports.login = async ({ username, password }) => {
         user: {
             id: user.id,
             username: user.username,
-            role_id: user.role_id
+            role_id: user.role_id,
+            role_name: user.role_name
         }
     };
 

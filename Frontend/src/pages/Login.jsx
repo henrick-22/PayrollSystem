@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import "../styles/Login.css";
 
 function Login() {
 
@@ -22,10 +23,18 @@ function Login() {
                 }
             );
 
+            
+
             console.log("LOGIN RESPONSE:", res.data);
 
             if (res.data.success) {
                 localStorage.setItem("token", res.data.token);
+                
+                localStorage.setItem(
+                    "user",
+                    JSON.stringify(res.data.user)
+                );
+                
                 navigate("/dashboard");
             } else {
                 alert("Invalid username or password");
