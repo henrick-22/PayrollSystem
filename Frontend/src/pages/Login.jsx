@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import "../styles/Login.css";
+import "../styles/login.css";
 
 function Login() {
 
@@ -51,7 +51,7 @@ function Login() {
 
     return (
 
-        <div className="container">
+        <div className="login-page">
 
             <div className="row justify-content-center align-items-center min-vh-100">
 
@@ -80,9 +80,7 @@ function Login() {
                                 onChange={(e)=>setPassword(e.target.value)}
                             />
 
-                            <button
-                                className="btn btn-primary w-100"
-                            >
+                            <button className="btn btn-primary w-100">
                                 Login
                             </button>
 

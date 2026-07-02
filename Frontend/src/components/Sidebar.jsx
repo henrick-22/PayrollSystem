@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
     House,
     People,
@@ -21,6 +22,8 @@ function Sidebar({ collapsed, setCollapsed }) {
     const [openReports, setOpenReports] = useState(false);
     const [openAdmin, setOpenAdmin] = useState(false);
 
+    const navigate = useNavigate();
+
     return (
 
         <div className={`sidebar ${collapsed ? "collapsed" : ""}`}>
@@ -42,8 +45,10 @@ function Sidebar({ collapsed, setCollapsed }) {
 
             <ul>
 
-                <li className="menu-item">
-                    <House className="me-2" />
+                <li
+                    className="menu-item"
+                    onClick={() => navigate("/dashboard")}
+                >
                     Dashboard
                 </li>
 
@@ -68,7 +73,11 @@ function Sidebar({ collapsed, setCollapsed }) {
 
                     <ul className="submenu">
 
-                        <li>Employees</li>
+                        <li
+                            onClick={() => navigate("/employees")}
+                        >
+                            Employees
+                        </li>
 
                         <li>Departments</li>
 
