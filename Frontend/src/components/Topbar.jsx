@@ -1,80 +1,108 @@
-import { useNavigate } from "react-router-dom";
-import { useLocation } from "react-router-dom";
-import { ROUTES } from "../config/routes";
-import useSearchStore from "../store/useSearchStore";
+import { useNavigate, useLocation } from "react-router-dom";
+import { Search } from "react-bootstrap-icons";
+import { ROUTES } from "@/config/routes";
 
-function Topbar() {
+function Topbar({ searchInput, setSearchInput, onSearch }) {
+  const navigate = useNavigate();
+  const location = useLocation();
 
-    const navigate = useNavigate();
-    const user = JSON.parse(localStorage.getItem("user"));
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
 
-    const location = useLocation();
+  const activeRoute = ROUTES.find((route) =>
+    location.pathname.includes(route.path)
+  );
 
-    const activeRoute = ROUTES.find(route =>
-        location.pathname.includes(route.path)
-    );
+  const isSearchActive = !!activeRoute;
 
-    const isSearchActive = !!activeRoute;
-
-    const placeholder = isSearchActive
+  const placeholder = isSearchActive
     ? `Search ${activeRoute.name}...`
     : "Search disabled";
 
-    const search = useSearchStore((state) => state.search);
-    const setSearch = useSearchStore((state) => state.setSearch);
+  const handleLogout = () => {
+    const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
 
-    const handleLogout = () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        navigate("/");
-    };
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
 
-    return (
-        <nav className="navbar navbar-light bg-white shadow-sm px-4">
+    if (storedUser?.id) {
+      localStorage.removeItem(`employee_columns_${storedUser.id}`);
+    }
 
-            <h4 className="mb-0">
-                Payroll Management System
-            </h4>
+    navigate("/");
+  };
 
-            {/* GLOBAL SEARCH */}
+  const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+    user?.username || "User"
+  )}&background=0D6EFD&color=fff&bold=true`;
+
+  return (
+    <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm px-4 py-2">
+      <div className="container-fluid p-0 d-flex align-items-center justify-content-between">
+        
+        <div className="d-flex align-items-center gap-2 me-3">
+          <div className="brand-logo-sm d-flex align-items-center justify-content-center shadow-sm">
+            <span>PF</span>
+          </div>
+          <h5 className="mb-0 fw-bold text-dark">
+            PayFlow
+          </h5>
+        </div>
+
+        <div className="d-flex align-items-center my-2 my-lg-0" style={{ maxWidth: "400px", flex: 1 }}>
+          <div className="input-group">
             <input
-                type="text"
-                className="form-control w-25 mx-3"
-                placeholder={placeholder}
-                value={isSearchActive ? search : ""}
-                onChange={(e) => {
-                    if (isSearchActive) setSearch(e.target.value);
-                }}
-                disabled={!isSearchActive}
+              type="text"
+              className="form-control"
+              placeholder={placeholder}
+              value={isSearchActive ? searchInput : ""}
+              disabled={!isSearchActive}
+              onChange={(e) => setSearchInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && isSearchActive) {
+                  onSearch();
+                }
+              }}
             />
+            <button
+              className="btn btn-primary d-flex align-items-center gap-1"
+              type="button"
+              disabled={!isSearchActive}
+              onClick={onSearch}
+            >
+              <Search size={14} /> Search
+            </button>
+          </div>
+        </div>
 
-            <div className="d-flex align-items-center">
-
-                <span className="me-3">
-                    Welcome, <strong>{user?.username}</strong>
-                </span>
-
-                <span className="text-muted me-3">
-                    {user?.role_name}
-                </span>
-
-                <img
-                    src="https://ui-avatars.com/api/?name=User&background=0D6EFD&color=fff"
-                    alt="Profile"
-                    className="rounded-circle me-3"
-                />
-
-                <button
-                    className="btn btn-outline-danger btn-sm"
-                    onClick={handleLogout}
-                >
-                    Logout
-                </button>
-
+        <div className="d-flex align-items-center gap-3">
+          <div className="text-end d-none d-sm-block">
+            <div className="fw-semibold text-dark lh-sm">
+              {user?.username || "Guest"}
             </div>
+            <small className="badge bg-light text-secondary border fw-normal">
+              {user?.role_name || "User"}
+            </small>
+          </div>
 
-        </nav>
-    );
+          <img
+            src={avatarUrl}
+            alt="Profile"
+            width="38"
+            height="38"
+            className="rounded-circle border border-2 border-primary-subtle"
+          />
+
+          <button
+            className="btn btn-outline-danger btn-sm"
+            onClick={handleLogout}
+          >
+            Logout
+          </button>
+        </div>
+
+      </div>
+    </nav>
+  );
 }
 
 export default Topbar;

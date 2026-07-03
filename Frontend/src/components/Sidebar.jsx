@@ -1,218 +1,177 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import SidebarMenu from "./SidebarMenu";
+// 1. I-import ang SidebarMenuItem component dito
+import SidebarMenuItem from "./SidebarMenuItem"; 
+
 import {
-    House,
-    People,
-    CalendarCheck,
-    CashStack,
-    FileBarGraph,
-    Gear,
-    ChevronDown,
-    ChevronRight,
-    List
+  People,
+  CalendarCheck,
+  CashStack,
+  FileBarGraph,
+  Gear,
+  List
 } from "react-bootstrap-icons";
 
-import "../styles/sidebar.css";
+import "@/styles/sidebar.css";
 
 function Sidebar({ collapsed, setCollapsed }) {
-
-    const [openHR, setOpenHR] = useState(false);
-    const [openAttendance, setOpenAttendance] = useState(false);
-    const [openPayroll, setOpenPayroll] = useState(false);
-    const [openReports, setOpenReports] = useState(false);
-    const [openAdmin, setOpenAdmin] = useState(false);
-
-    const navigate = useNavigate();
-
-    return (
-
-        <div className={`sidebar ${collapsed ? "collapsed" : ""}`}>
-
-            <div className="sidebar-header">
-
-                <h3 className="logo">
-                    Payroll System
-                </h3>
-
-                <button
-                    className="toggle-btn"
-                    onClick={() => setCollapsed(!collapsed)}
-                >
-                    <List />
-                </button>
-
-            </div>
-
-            <ul>
-
-                <li
-                    className="menu-item"
-                    onClick={() => navigate("/dashboard")}
-                >
-                    Dashboard
-                </li>
-
-                <hr />
-
-                <small>HUMAN RESOURCE</small>
-
-                <li
-                    className="menu-item"
-                    onClick={() => setOpenHR(!openHR)}
-                >
-                    <People className="me-2" />
-
-                    Human Resource
-
-                    <span className="float-end">
-                        {openHR ? <ChevronDown /> : <ChevronRight />}
-                    </span>
-                </li>
-
-                {openHR && (
-
-                    <ul className="submenu">
-
-                        <li
-                            onClick={() => navigate("/employees")}
-                        >
-                            Employees
-                        </li>
-
-                        <li>Departments</li>
-
-                        <li>Positions</li>
-
-                    </ul>
-
-                )}
-
-                <hr />
-
-                <small>ATTENDANCE</small>
-
-                <li
-                    className="menu-item"
-                    onClick={() => setOpenAttendance(!openAttendance)}
-                >
-                    <CalendarCheck className="me-2" />
-
-                    Attendance
-
-                    <span className="float-end">
-                        {openAttendance ? <ChevronDown /> : <ChevronRight />}
-                    </span>
-                </li>
-
-                {openAttendance && (
-
-                    <ul className="submenu">
-
-                        <li>Daily Attendance</li>
-
-                        <li>Leave</li>
-
-                        <li>Overtime</li>
-
-                    </ul>
-
-                )}
-
-                <hr />
-
-                <small>PAYROLL</small>
-
-                <li
-                    className="menu-item"
-                    onClick={() => setOpenPayroll(!openPayroll)}
-                >
-                    <CashStack className="me-2" />
-
-                    Payroll
-
-                    <span className="float-end">
-                        {openPayroll ? <ChevronDown /> : <ChevronRight />}
-                    </span>
-                </li>
-
-                {openPayroll && (
-
-                    <ul className="submenu">
-
-                        <li>Payroll Process</li>
-
-                        <li>Payslips</li>
-
-                    </ul>
-
-                )}
-
-                <hr />
-
-                <small>REPORTS</small>
-
-                <li
-                    className="menu-item"
-                    onClick={() => setOpenReports(!openReports)}
-                >
-                    <FileBarGraph className="me-2" />
-
-                    Reports
-
-                    <span className="float-end">
-                        {openReports ? <ChevronDown /> : <ChevronRight />}
-                    </span>
-                </li>
-
-                {openReports && (
-
-                    <ul className="submenu">
-
-                        <li>Attendance Report</li>
-
-                        <li>Payroll Report</li>
-
-                    </ul>
-
-                )}
-
-                <hr />
-
-                <small>ADMINISTRATION</small>
-
-                <li
-                    className="menu-item"
-                    onClick={() => setOpenAdmin(!openAdmin)}
-                >
-                    <Gear className="me-2" />
-
-                    Administration
-
-                    <span className="float-end">
-                        {openAdmin ? <ChevronDown /> : <ChevronRight />}
-                    </span>
-                </li>
-
-                {openAdmin && (
-
-                    <ul className="submenu">
-
-                        <li>Users</li>
-
-                        <li>Roles</li>
-
-                        <li>Settings</li>
-
-                    </ul>
-
-                )}
-
-            </ul>
-
-        </div>
-
-    );
-
+  const navigate = useNavigate();
+  const [openSubmenu, setOpenSubmenu] = useState("");
+
+  const toggleSubmenu = (menu) => {
+    setOpenSubmenu(openSubmenu === menu ? "" : menu);
+  };
+
+  return (
+    <div
+      className={`d-flex flex-column flex-shrink-0 p-3 text-white bg-dark sidebar ${
+        collapsed ? "collapsed" : ""
+      }`}
+    >
+      {/* Header */}
+      <div className="d-flex align-items-center justify-content-between mb-3 mb-md-0 me-md-auto text-white text-decoration-none w-100">
+        {!collapsed && (
+          <span className="fs-5 fw-semibold px-2">
+            PayFlow
+          </span>
+        )}
+
+        <button
+          className="btn text-white p-1 border-0 shadow-none ms-auto"
+          onClick={() => setCollapsed(!collapsed)}
+        >
+          <List size={24} />
+        </button>
+      </div>
+
+      <hr className="text-secondary" />
+
+      {!collapsed && (
+        <ul className="nav nav-pills flex-column mb-auto">
+
+          {/* Dashboard */}
+          <li className="nav-item">
+            <button
+              className="nav-link text-white w-100 text-start border-0 bg-transparent"
+              onClick={() => navigate("/dashboard")}
+            >
+              Dashboard
+            </button>
+          </li>
+
+          <hr className="text-secondary my-2" />
+
+          {/* Human Resource */}
+          <SidebarMenu
+            title="Human Resource"
+            icon={<People className="me-2" />}
+            menuKey="hr"
+            openSubmenu={openSubmenu}
+            toggleSubmenu={toggleSubmenu}
+          >
+            {/* 2. Ginamit na rito ang SidebarMenuItem */}
+            <SidebarMenuItem onClick={() => navigate("/employees")}>
+              Employees
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem onClick={() => navigate("/departments")}>
+              Departments
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem onClick={() => navigate("/positions")}>
+              Positions
+            </SidebarMenuItem>
+          </SidebarMenu>
+
+          <hr className="text-secondary my-2" />
+
+          {/* Attendance */}
+          <SidebarMenu
+            title="Attendance"
+            icon={<CalendarCheck className="me-2" />}
+            menuKey="attendance"
+            openSubmenu={openSubmenu}
+            toggleSubmenu={toggleSubmenu}
+          >
+            <SidebarMenuItem onClick={() => navigate("/attendance/daily")}>
+              Daily Attendance
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem onClick={() => navigate("/attendance/leave")}>
+              Leave
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem onClick={() => navigate("/attendance/overtime")}>
+              Overtime
+            </SidebarMenuItem>
+          </SidebarMenu>
+
+          <hr className="text-secondary my-2" />
+
+          {/* Payroll */}
+          <SidebarMenu
+            title="Payroll"
+            icon={<CashStack className="me-2" />}
+            menuKey="payroll"
+            openSubmenu={openSubmenu}
+            toggleSubmenu={toggleSubmenu}
+          >
+            <SidebarMenuItem onClick={() => navigate("/payroll/process")}>
+              Payroll Process
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem onClick={() => navigate("/payroll/payslips")}>
+              Payslips
+            </SidebarMenuItem>
+          </SidebarMenu>
+
+          <hr className="text-secondary my-2" />
+
+          {/* Reports */}
+          <SidebarMenu
+            title="Reports"
+            icon={<FileBarGraph className="me-2" />}
+            menuKey="reports"
+            openSubmenu={openSubmenu}
+            toggleSubmenu={toggleSubmenu}
+          >
+            <SidebarMenuItem onClick={() => navigate("/reports/attendance")}>
+              Attendance Report
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem onClick={() => navigate("/reports/payroll")}>
+              Payroll Report
+            </SidebarMenuItem>
+          </SidebarMenu>
+
+          <hr className="text-secondary my-2" />
+
+          {/* Administration */}
+          <SidebarMenu
+            title="Administration"
+            icon={<Gear className="me-2" />}
+            menuKey="admin"
+            openSubmenu={openSubmenu}
+            toggleSubmenu={toggleSubmenu}
+          >
+            <SidebarMenuItem onClick={() => navigate("/admin/users")}>
+              Users
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem onClick={() => navigate("/admin/roles")}>
+              Roles
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem onClick={() => navigate("/admin/settings")}>
+              Settings
+            </SidebarMenuItem>
+          </SidebarMenu>
+
+        </ul>
+      )}
+    </div>
+  );
 }
 
 export default Sidebar;

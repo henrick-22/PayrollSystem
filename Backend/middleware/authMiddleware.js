@@ -1,16 +1,14 @@
 const jwt = require("jsonwebtoken");
+const Response = require("../utils/response"); // Siguraduhin ang tamang path papunta sa Response class mo
 
 module.exports = (req, res, next) => {
 
     const authHeader = req.headers.authorization;
 
     if (!authHeader) {
-
-        return res.status(401).json({
-            success: false,
-            message: "No token provided."
-        });
-
+        return res.status(401).json(
+            Response.error("No token provided.")
+        );
     }
 
     const token = authHeader.startsWith("Bearer ")
@@ -30,10 +28,9 @@ module.exports = (req, res, next) => {
 
     } catch (err) {
 
-        return res.status(401).json({
-            success: false,
-            message: "Invalid or expired token."
-        });
+        return res.status(401).json(
+            Response.error("Invalid or expired token.")
+        );
 
     }
 

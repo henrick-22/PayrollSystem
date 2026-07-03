@@ -1,15 +1,30 @@
 import { Navigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 function ProtectedRoute({ children }) {
-
     const token = localStorage.getItem("token");
 
     if (!token) {
         return <Navigate to="/" replace />;
     }
 
-    return children;
+    try {
 
+        const decoded = jwtDecode(token);
+        const currentTime = Date.now() / 1000; 
+
+        if (decoded.exp < currentTime) {
+            console.warn("Session expired. Nililinis ang localStorage...");
+            localStorage.removeItem("token"); 
+            return <Navigate to="/" replace />; 
+        }
+
+        return children;
+
+    } catch (error) {
+        localStorage.removeItem("token");
+        return <Navigate to="/" replace />;
+    }
 }
 
 export default ProtectedRoute;

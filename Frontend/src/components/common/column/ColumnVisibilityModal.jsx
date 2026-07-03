@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Modal, Button, Form } from "react-bootstrap";
 
-function ColumnSelectorModal({
+function ColumnVisibilityModal({
     show,
     onClose,
     columns,
@@ -55,7 +55,7 @@ function ColumnSelectorModal({
 
                 <Modal.Title>
 
-                    Customize Columns
+                    Column Visibility
 
                 </Modal.Title>
 
@@ -71,9 +71,9 @@ function ColumnSelectorModal({
 
                             key={column.accessor}
 
-                            className="mb-2"
-
                             type="checkbox"
+
+                            className="mb-2"
 
                             label={column.header}
 
@@ -95,14 +95,18 @@ function ColumnSelectorModal({
                     variant="secondary"
                     onClick={onClose}
                 >
+
                     Cancel
+
                 </Button>
 
                 <Button
                     variant="primary"
                     onClick={handleSave}
                 >
+
                     Save
+
                 </Button>
 
             </Modal.Footer>
@@ -113,4 +117,4 @@ function ColumnSelectorModal({
 
 }
 
-export default ColumnSelectorModal;
+export default ColumnVisibilityModal;

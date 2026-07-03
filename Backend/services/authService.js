@@ -5,10 +5,6 @@ const authModel = require("../models/authModel");
 
 exports.login = async ({ username, password }) => {
 
-    console.log("========== LOGIN ATTEMPT ==========");
-    console.log("Username:", username);
-    console.log("Password:", password);
-
     const user = await authModel.findByUsername(username);
 
     console.log("User from DB:", user);

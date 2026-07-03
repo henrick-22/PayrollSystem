@@ -6,10 +6,18 @@ const employeeController = require("../controllers/employeeController");
 
 const authMiddleware = require("../middleware/authMiddleware");
 
-router.get(
-    "/",
-    authMiddleware,
-    employeeController.getAllEmployees
-);
+const workHistoryRoutes = require("./employee/workHistoryRoutes");
+
+router.get("/", authMiddleware, employeeController.getEmployees);
+
+router.get("/:id", authMiddleware, employeeController.getById);
+
+router.post("/", authMiddleware, employeeController.create);
+
+router.put("/:id", authMiddleware, employeeController.update);
+
+router.delete("/:id", authMiddleware, employeeController.remove);
+
+router.use("/:employeeId/work-history", workHistoryRoutes);
 
 module.exports = router;

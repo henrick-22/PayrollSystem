@@ -1,143 +1,50 @@
+/* Sidebar dimensions */
 .sidebar {
-
-    width:270px;
-
-    min-height:100vh;
-
-    background:#212529;
-
-    color:white;
-
-    padding:20px;
-
-    transition:all .3s ease;
-
-    overflow:hidden;
-
+  width: 280px;
+  min-height: 100vh;
+  transition: width 0.2s ease-in-out;
 }
 
-.logo{
-
-    text-align:center;
-
-    margin:0;
-
-    font-size:22px;
-
+.sidebar.collapsed {
+  width: 50px;
+  padding: 0.5rem !important;
 }
 
-.sidebar ul{
-
-    list-style:none;
-
-    padding:0;
-
+/* Bootstrap Docs custom dropdown toggles CSS */
+.btn-toggle {
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  background-color: transparent;
 }
 
-.menu-item{
-
-    padding:10px;
-
-    cursor:pointer;
-
-    border-radius:8px;
-
-    margin-bottom:5px;
-
+.btn-toggle:hover,
+.btn-toggle:focus {
+  color: #fff;
+  background-color: #343a40;
 }
 
-.menu-item:hover{
-
-    background:#343a40;
-
+/* Yung arrow chevron icon rotation na katulad sa docs */
+.btn-toggle::after {
+  width: 1.25em;
+  line-height: 0;
+  content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='rgba%28255, 255, 255, 0.5%29' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M5 14l6-6-6-6'/%3e%3c/svg%3e");
+  transition: transform 0.35s ease;
+  margin-left: auto;
 }
 
-.submenu{
-
-    margin-left:30px;
-
+.btn-toggle[aria-expanded="true"]::after,
+.btn-toggle:not(.collapsed)::after {
+  transform: rotate(90deg);
 }
 
-.submenu li{
-
-    padding:8px;
-
-    cursor:pointer;
-
-    color:#ccc;
-
+.btn-toggle-nav a,
+.btn-toggle-nav button {
+  padding: 0.1875rem 0.5rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 
-.submenu li:hover{
-
-    color:white;
-
-}
-
-small{
-
-    color:#adb5bd;
-
-    font-weight:bold;
-
-}
-
-/* ===== Toggle Button ===== */
-
-.sidebar-header{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    margin-bottom:30px;
-
-}
-
-.toggle-btn{
-
-    width:40px;
-
-    height:40px;
-
-    border:none;
-
-    background:none;
-
-    color:white;
-
-    font-size:24px;
-
-    cursor:pointer;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-}
-
-/* ===== Collapse ===== */
-
-.sidebar.collapsed{
-
-    width:50px;
-
-    padding:10px;
-
-}
-
-.sidebar.collapsed .logo{
-
-    display:none;
-
-}
-
-.sidebar.collapsed ul{
-
-    display:none;
-
+.btn-toggle-nav a:hover,
+.btn-toggle-nav button:hover {
+  color: #fff;
 }
