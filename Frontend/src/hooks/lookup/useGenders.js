@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getGenders } from "../../services/lookup/genderLookupService";
+import { getGenders } from "@/services/humanresources/genderService";
 
 function useGenders() {
     const [genders, setGenders] = useState([]);
@@ -9,10 +9,7 @@ function useGenders() {
             try {
                 const response = await getGenders();
 
-                const genderArray = response.data?.data || [];
-
-                console.log("Gender Array:", genderArray);
-                setGenders(genderArray);
+                setGenders(response.data?.data || []);
             } catch (error) {
                 console.error("Error fetching genders:", error);
                 setGenders([]);

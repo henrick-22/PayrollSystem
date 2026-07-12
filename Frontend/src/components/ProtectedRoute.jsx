@@ -14,7 +14,7 @@ function ProtectedRoute({ children }) {
         const currentTime = Date.now() / 1000; 
 
         if (decoded.exp < currentTime) {
-            console.warn("Session expired. Nililinis ang localStorage...");
+            console.warn("Session expired.");
             localStorage.removeItem("token"); 
             return <Navigate to="/" replace />; 
         }

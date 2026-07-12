@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getPositions } from "../../services/lookup/positionLookupService";
+import { getPositions } from "@/services/humanresources/positionService";
 
 function usePositions() {
     const [positions, setPositions] = useState([]);
@@ -9,14 +9,10 @@ function usePositions() {
             try {
                 const response = await getPositions();
 
-                // Pumasok sa response.data.data para makuha ang mismong array
-                const positionData = response.data?.data || [];
-
-                console.log("Position Data:", positionData);
-                setPositions(positionData);
+                setPositions(response.data?.data || []);
             } catch (error) {
                 console.error("Error loading positions:", error);
-                setPositions([]); // Fallback sa empty array para safe sa .map()
+                setPositions([]);
             }
         };
 

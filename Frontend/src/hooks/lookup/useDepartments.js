@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getDepartments } from "../../services/lookup/departmentLookupService";
+import { getDepartments } from "@/services/humanresources/departmentService";
 
 function useDepartments() {
     const [departments, setDepartments] = useState([]);
@@ -9,10 +9,7 @@ function useDepartments() {
             try {
                 const response = await getDepartments();
 
-                const departmentData = response.data?.data || [];
-
-                console.log("Department Data:", departmentData);
-                setDepartments(departmentData);
+                setDepartments(response.data?.data || []);
             } catch (error) {
                 console.error("Error loading departments:", error);
                 setDepartments([]);

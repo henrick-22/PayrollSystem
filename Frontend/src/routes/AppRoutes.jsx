@@ -1,9 +1,9 @@
 import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from "react-router-dom";
 
-import Login from "@/pages/Login";
+import Login from "@/pages/login/Login";
 import Dashboard from "@/pages/Dashboard";
-import Employees from "@/pages/employee/Employees";
-import EmployeeForm from "@/pages/employee/EmployeeForm";
+import Employees from "@/pages/humanresources/employee/Employees";
+import EmployeeForm from "@/pages/humanresources/employee/EmployeeForm";
 import MainLayout from "@/layouts/MainLayout";
 import ProtectedRoute from "@/components/ProtectedRoute";
 
