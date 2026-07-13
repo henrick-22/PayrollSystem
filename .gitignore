@@ -1,0 +1,16 @@
+# I-ignore ang node_modules sa parehong folder
+Backend/node_modules/
+Frontend/node_modules/
+
+# I-ignore ang .env files
+Backend/.env
+Frontend/.env
+
+# I-ignore ang build folders sa frontend
+Frontend/build/
+Frontend/dist/
+
+# Iba pang common ignored files
+.DS_Store
+.vscode/
+*.log
