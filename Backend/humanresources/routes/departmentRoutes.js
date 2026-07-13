@@ -11,4 +11,28 @@ router.get(
     departmentController.getAll
 );
 
+router.get(
+    "/:id",
+    authMiddleware,
+    departmentController.getById
+);
+
+router.post(
+    "/",
+    authMiddleware,
+    departmentController.create
+);
+
+router.put(
+    "/:id",
+    authMiddleware,
+    departmentController.update
+);
+
+router.delete(
+    "/:id",
+    authMiddleware,
+    departmentController.delete
+);
+
 module.exports = router;

@@ -6,7 +6,7 @@ import DataTable from "@/components/common/table/DataTable.jsx";
 import ColumnVisibilityModal from "@/components/common/column/ColumnVisibilityModal.jsx";
 
 // Services at Utilities
-import { getEmployees, deleteEmployee } from "@/services/humanresources/employee";
+import { getEmployees, deleteEmployee } from "@/services/humanresources/employeeTabs";
 import { showAlert } from "@/utils/alert";
 
 function Employees() {

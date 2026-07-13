@@ -5,7 +5,7 @@ import { useNavigate, useParams, useSearchParams, useBlocker } from "react-route
 import { validateEmployee } from "@/validations/hr/employeeValidation";
 
 // Services & Helpers
-import { createEmployee, getEmployeeById, updateEmployee, deleteEmployee } from "@/services/humanresources/employee";
+import { createEmployee, getEmployeeById, updateEmployee, deleteEmployee } from "@/services/humanresources/employeeTabs";
 import { toDateInput } from "@/utils/date";
 import { showAlert } from "@/utils/alert";
 

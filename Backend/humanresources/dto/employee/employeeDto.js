@@ -36,7 +36,8 @@ const mapToEmployee = (data) => ({
     emergency_contact_number: data.emergency_contact_number || null,
     department_id: data.department_id,
     position_id: data.position_id,
-    gender_id: data.gender_id
+    gender_id: data.gender_id,
+    active: data.active !== undefined ? (data.active ? 1 : 0) : 1
 });
 
 module.exports = { 

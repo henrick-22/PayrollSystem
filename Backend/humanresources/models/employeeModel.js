@@ -94,10 +94,14 @@ exports.emailExists = async (connection, email, id = null) => {
         query += ` AND id <> ?`;
         params.push(id);
     }
+    console.log(query);
+    console.log(params);
 
     query += ` LIMIT 1`;
 
     const [rows] = await connection.query(query, params);
+    console.log(rows);
+
 
     return rows.length > 0;
 };

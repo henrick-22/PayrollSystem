@@ -1,4 +1,4 @@
-export * from './employeeService';
+export * from '../employeeService';
 export * from './workHistoryService';
 export * from './documentService';
 export * from './educationService';

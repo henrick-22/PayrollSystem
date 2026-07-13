@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import DataTable from "@/components/common/table/DataTable";
 import FormModal from "@/components/common/modal/FormModal";
 
-import { getWorkHistory, createWorkHistory, updateWorkHistory, deleteWorkHistory } from "@/services/humanresources/employee";
+import { getWorkHistory, createWorkHistory, updateWorkHistory, deleteWorkHistory } from "@/services/humanresources/employeeTabs";
 
 import WorkHistoryForm from "./WorkHistoryForm";
 
