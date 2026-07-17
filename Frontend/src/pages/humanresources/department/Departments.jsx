@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useOutletContext, useNavigate } from "react-router-dom";
+import { useOutletContext, useNavigate, useLocation } from "react-router-dom";
 
 // UI Components
 import DataTable from "@/components/common/table/DataTable";
@@ -17,6 +17,7 @@ function Departments() {
     const [departments, setDepartments] = useState([]);
     const { search } = useOutletContext();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [showColumnModal, setShowColumnModal] = useState(false);
 
@@ -47,7 +48,6 @@ function Departments() {
 
         const parsedSaved = JSON.parse(saved);
         
-        // I-merge ang saved columns sa default para makuha ang mga bago
         return defaultColumns.map(def => {
             const found = parsedSaved.find(s => s.accessor === def.accessor);
             return found ? { ...found, header: def.header } : def;
@@ -77,15 +77,17 @@ function Departments() {
     };
 
     const filteredDepartments = useMemo(() => {
+        if (!location.pathname.includes("/departments")) return departments;
+
         if (!search) return departments;
 
         const keyword = search.toLowerCase();
 
         return departments.filter(department =>
-            department.id.toString().includes(keyword) ||
-            department.name.toLowerCase().includes(keyword)
+            (department.id?.toString() || "").includes(keyword) ||
+            (department.name?.toLowerCase() || "").includes(keyword)
         );
-    }, [departments, search]);
+    }, [departments, search, location.pathname]);
 
     const handleView = (row) => {
         navigate(`/departments/${row.id}?mode=view`);
@@ -120,12 +122,10 @@ function Departments() {
 
     return (
         <div className="container-fluid">
-
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <h3 className="mb-0">Departments</h3>
 
                 <div className="d-flex gap-2">
-
                     <button
                         className="btn btn-outline-primary"
                         onClick={() => setShowColumnModal(true)}
@@ -139,7 +139,6 @@ function Departments() {
                     >
                         Add Department
                     </button>
-
                 </div>
             </div>
 
@@ -157,7 +156,6 @@ function Departments() {
                 onEdit={handleEdit}
                 onDelete={handleDelete}
             />
-
         </div>
     );
 }

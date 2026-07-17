@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { useOutletContext, useNavigate } from "react-router-dom";
+import { useOutletContext, useNavigate, useLocation } from "react-router-dom";
 
-// UI Components
 import DataTable from "@/components/common/table/DataTable";
 import ColumnVisibilityModal from "@/components/common/column/ColumnVisibilityModal";
 
-// Services
 import {
     getGenders,
     deleteGender
@@ -17,6 +15,7 @@ function Genders() {
     const [genders, setGenders] = useState([]);
     const { search } = useOutletContext();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [showColumnModal, setShowColumnModal] = useState(false);
 
@@ -47,7 +46,6 @@ function Genders() {
 
         const parsedSaved = JSON.parse(saved);
         
-        
         return defaultColumns.map(def => {
             const found = parsedSaved.find(s => s.accessor === def.accessor);
             return found ? { ...found, header: def.header } : def;
@@ -77,15 +75,16 @@ function Genders() {
     };
 
     const filteredGenders = useMemo(() => {
+        if (!location.pathname.includes("/genders")) return genders;
         if (!search) return genders;
 
         const keyword = search.toLowerCase();
 
         return genders.filter(gender =>
-            gender.id.toString().includes(keyword) ||
-            gender.name.toLowerCase().includes(keyword)
+            (gender.id?.toString() || "").includes(keyword) ||
+            (gender.name?.toLowerCase() || "").includes(keyword)
         );
-    }, [genders, search]);
+    }, [genders, search, location.pathname]);
 
     const handleView = (row) => {
         navigate(`/genders/${row.id}?mode=view`);
@@ -120,12 +119,10 @@ function Genders() {
 
     return (
         <div className="container-fluid">
-
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <h3 className="mb-0">Genders</h3>
 
                 <div className="d-flex gap-2">
-
                     <button
                         className="btn btn-outline-primary"
                         onClick={() => setShowColumnModal(true)}
@@ -139,7 +136,6 @@ function Genders() {
                     >
                         Add Gender
                     </button>
-
                 </div>
             </div>
 
@@ -157,7 +153,6 @@ function Genders() {
                 onEdit={handleEdit}
                 onDelete={handleDelete}
             />
-
         </div>
     );
 }

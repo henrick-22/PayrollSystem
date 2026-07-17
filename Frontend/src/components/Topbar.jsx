@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Search } from "react-bootstrap-icons";
 import { ROUTES } from "@/config/routes";
@@ -5,6 +6,10 @@ import { ROUTES } from "@/config/routes";
 function Topbar({ searchInput, setSearchInput, onSearch }) {
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    setSearchInput("");
+  }, [location.pathname, setSearchInput]);
 
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
@@ -26,6 +31,9 @@ function Topbar({ searchInput, setSearchInput, onSearch }) {
 
     if (storedUser?.id) {
       localStorage.removeItem(`employee_columns_${storedUser.id}`);
+      localStorage.removeItem(`department_columns_${storedUser.id}`);
+      localStorage.removeItem(`position_columns_${storedUser.id}`);
+      localStorage.removeItem(`gender_columns_${storedUser.id}`);
     }
 
     navigate("/");
@@ -99,7 +107,6 @@ function Topbar({ searchInput, setSearchInput, onSearch }) {
             Logout
           </button>
         </div>
-
       </div>
     </nav>
   );

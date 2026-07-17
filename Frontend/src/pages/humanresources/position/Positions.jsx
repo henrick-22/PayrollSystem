@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useOutletContext, useNavigate } from "react-router-dom";
+import { useOutletContext, useNavigate, useLocation } from "react-router-dom";
 
 // UI Components
 import DataTable from "@/components/common/table/DataTable";
@@ -17,7 +17,7 @@ function Positions() {
     const [positions, setPositions] = useState([]);
     const { search } = useOutletContext();
     const navigate = useNavigate();
-
+    const location = useLocation();
     const [showColumnModal, setShowColumnModal] = useState(false);
 
     const user = JSON.parse(localStorage.getItem("user"));
@@ -46,7 +46,6 @@ function Positions() {
         if (!saved) return defaultColumns;
 
         const parsedSaved = JSON.parse(saved);
-        
         
         return defaultColumns.map(def => {
             const found = parsedSaved.find(s => s.accessor === def.accessor);
@@ -77,16 +76,17 @@ function Positions() {
     };
 
     const filteredPositions = useMemo(() => {
+        if (!location.pathname.includes("/positions")) return positions;
+
         if (!search) return positions;
 
         const keyword = search.toLowerCase();
 
         return positions.filter(position =>
-            position.id.toString().includes(keyword) ||
-            position.name.toLowerCase().includes(keyword)
+            (position.id?.toString() || "").includes(keyword) ||
+            (position.name?.toLowerCase() || "").includes(keyword)
         );
-    }, [positions, search]);
-
+    }, [positions, search, location.pathname]);
     const handleView = (row) => {
         navigate(`/positions/${row.id}?mode=view`);
     };
@@ -120,12 +120,10 @@ function Positions() {
 
     return (
         <div className="container-fluid">
-
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <h3 className="mb-0">Positions</h3>
 
                 <div className="d-flex gap-2">
-
                     <button
                         className="btn btn-outline-primary"
                         onClick={() => setShowColumnModal(true)}
@@ -139,7 +137,6 @@ function Positions() {
                     >
                         Add Position
                     </button>
-
                 </div>
             </div>
 
@@ -157,7 +154,6 @@ function Positions() {
                 onEdit={handleEdit}
                 onDelete={handleDelete}
             />
-
         </div>
     );
 }
