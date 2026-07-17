@@ -24,7 +24,7 @@ function Employees() {
     const columnKey = `employee_columns_${user?.id}`;
 
     const defaultColumns = [
-        { header: "ID", accessor: "id", visible: true },
+        { header: "ID", accessor: "id", visible: false },
         { header: "First Name", accessor: "first_name", visible: true },
         { header: "Last Name", accessor: "last_name", visible: true },
         { header: "Department", accessor: "department", visible: true },
@@ -44,7 +44,14 @@ function Employees() {
 
     const [columns, setColumns] = useState(() => {
         const saved = localStorage.getItem(columnKey);
-        return saved ? JSON.parse(saved) : defaultColumns;
+        if (!saved) return defaultColumns;
+
+        const parsedSaved = JSON.parse(saved);
+        
+        return defaultColumns.map(def => {
+            const found = parsedSaved.find(s => s.accessor === def.accessor);
+            return found ? { ...found, header: def.header } : def;
+        });
     });
 
     useEffect(() => {

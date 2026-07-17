@@ -21,6 +21,12 @@ import EmployeeForm from "@/pages/humanresources/employee/EmployeeForm";
 import Departments from "@/pages/humanresources/department/Departments";
 import DepartmentForm from "@/pages/humanresources/department/DepartmentForm";
 
+import Positions from "@/pages/humanresources/position/Positions";
+import PositionForm from "@/pages/humanresources/position/PositionForm";
+
+import Genders from "@/pages/humanresources/gender/Genders";
+import GenderForm from "@/pages/humanresources/gender/GenderForm";
+
 const router = createBrowserRouter(
     createRoutesFromElements(
         <Route>
@@ -100,6 +106,62 @@ const router = createBrowserRouter(
                     element={
                         <ProtectedRoute>
                             <DepartmentForm />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* Positions */}
+                <Route
+                    path="/positions"
+                    element={
+                        <ProtectedRoute>
+                            <Positions />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/positions/new"
+                    element={
+                        <ProtectedRoute>
+                            <PositionForm />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/positions/:id"
+                    element={
+                        <ProtectedRoute>
+                            <PositionForm />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* Genders */}
+                <Route
+                    path="/genders"
+                    element={
+                        <ProtectedRoute>
+                            <Genders />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/genders/new"
+                    element={
+                        <ProtectedRoute>
+                            <GenderForm />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/genders/:id"
+                    element={
+                        <ProtectedRoute>
+                            <GenderForm />
                         </ProtectedRoute>
                     }
                 />

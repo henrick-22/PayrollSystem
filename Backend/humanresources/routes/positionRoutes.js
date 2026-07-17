@@ -11,4 +11,28 @@ router.get(
     positionController.getAll
 );
 
+router.get(
+    "/:id",
+    authMiddleware,
+    positionController.getById
+);
+
+router.post(
+    "/",
+    authMiddleware,
+    positionController.create
+);
+
+router.put(
+    "/:id",
+    authMiddleware,
+    positionController.update
+);
+
+router.delete(
+    "/:id",
+    authMiddleware,
+    positionController.delete
+);
+
 module.exports = router;

@@ -1,8 +1,12 @@
 const toGenderDto = (data) => ({
     id: data.id,
-    name: data.name
+    name: data.name,
+    active: data.active
 });
 
 const toGenderListDto = (list) => list.map(toGenderDto);
 
-module.exports = { toGenderListDto };
+module.exports = {
+    toGenderDto,
+    toGenderListDto
+};

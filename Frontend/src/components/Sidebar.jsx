@@ -82,6 +82,10 @@ function Sidebar({ collapsed, setCollapsed }) {
             <SidebarMenuItem onClick={() => navigate("/positions")}>
               Positions
             </SidebarMenuItem>
+
+            <SidebarMenuItem onClick={() => navigate("/genders")}>
+              Genders
+            </SidebarMenuItem>
           </SidebarMenu>
 
           <hr className="text-secondary my-2" />

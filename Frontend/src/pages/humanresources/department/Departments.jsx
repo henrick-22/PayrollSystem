@@ -27,7 +27,7 @@ function Departments() {
         {
             header: "ID",
             accessor: "id",
-            visible: true
+            visible: false
         },
         {
             header: "Department",
@@ -43,7 +43,15 @@ function Departments() {
 
     const [columns, setColumns] = useState(() => {
         const saved = localStorage.getItem(columnKey);
-        return saved ? JSON.parse(saved) : defaultColumns;
+        if (!saved) return defaultColumns;
+
+        const parsedSaved = JSON.parse(saved);
+        
+        // I-merge ang saved columns sa default para makuha ang mga bago
+        return defaultColumns.map(def => {
+            const found = parsedSaved.find(s => s.accessor === def.accessor);
+            return found ? { ...found, header: def.header } : def;
+        });
     });
 
     useEffect(() => {

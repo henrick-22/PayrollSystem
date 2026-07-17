@@ -1,8 +1,12 @@
 const toPositionDto = (data) => ({
     id: data.id,
-    name: data.name
+    name: data.name,
+    active: data.active
 });
 
 const toPositionListDto = (list) => list.map(toPositionDto);
 
-module.exports = { toPositionListDto };
+module.exports = {
+    toPositionDto,
+    toPositionListDto
+};
