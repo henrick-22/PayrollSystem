@@ -4,10 +4,14 @@ require("module-alias/register");
 const express = require("express");
 const cors = require("cors");
 
+const { extractIp } = require('@shared/middleware/ipMiddleware');
+
+
 const routes = require("./routes");
 
 const app = express();
 
+app.use(extractIp);
 app.use(cors());
 app.use(express.json());
 

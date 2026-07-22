@@ -1,22 +1,26 @@
 const jwt = require("jsonwebtoken");
-const Response = require("@shared/utils/response"); // Siguraduhin ang tamang path papunta sa Response class mo
+const Response = require("@shared/utils/response");
 
 module.exports = (req, res, next) => {
-
     const authHeader = req.headers.authorization;
 
-    if (!authHeader) {
+    let token = null;
+
+    if (authHeader) {
+        token = authHeader.startsWith("Bearer ")
+            ? authHeader.split(" ")[1]
+            : authHeader;
+    } else if (req.query && req.query.token) {
+        token = req.query.token;
+    }
+
+    if (!token) {
         return res.status(401).json(
             Response.error("No token provided.")
         );
     }
 
-    const token = authHeader.startsWith("Bearer ")
-        ? authHeader.split(" ")[1]
-        : authHeader;
-
     try {
-
         const decoded = jwt.verify(
             token,
             process.env.JWT_SECRET
@@ -27,11 +31,8 @@ module.exports = (req, res, next) => {
         next();
 
     } catch (err) {
-
         return res.status(401).json(
             Response.error("Invalid or expired token.")
         );
-
     }
-
 };

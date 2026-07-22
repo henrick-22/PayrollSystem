@@ -109,3 +109,26 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+@media print {
+  /* Itago ang buong layout elements ng app mo */
+  nav, aside, header, .sidebar, .topbar, button {
+    display: none !important;
+  }
+
+  /* Siguraduhing buong screen ang kakainin ng report container at walang background */
+  body {
+    background: white !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* I-reset ang container ng report para mag-fit sa papel */
+  .print-container {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

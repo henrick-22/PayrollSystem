@@ -48,7 +48,11 @@ exports.getById = async (req, res) => {
 exports.create = async (req, res) => {
     try {
         const employeeData = toCreateEmployeeDto(req.body);
-        const employeeId = await employeeService.create(employeeData);
+        
+        const employeeId = await employeeService.create(employeeData, {
+            userId: req.user?.id, 
+            ipAddress: req.ip
+        });
         
         return res.status(201).json(
             Response.success({ id: employeeId }, "Employee created successfully.")
@@ -63,7 +67,10 @@ exports.update = async (req, res) => {
         const { id } = req.params;
         const updateData = toUpdateEmployeeDto(req.body);
         
-        await employeeService.update(id, updateData);
+        await employeeService.update(id, updateData, {
+            userId: req.user?.id,
+            ipAddress: req.ip
+        });
         
         return res.status(200).json(
             Response.success(null, "Employee updated successfully.")
@@ -76,7 +83,11 @@ exports.update = async (req, res) => {
 exports.remove = async (req, res) => {
     try {
         const { id } = req.params;
-        await employeeService.remove(id);
+        
+        await employeeService.remove(id, {
+            userId: req.user?.id,
+            ipAddress: req.ip
+        });
 
         return res.status(200).json(
             Response.success(null, "Employee deleted successfully.")

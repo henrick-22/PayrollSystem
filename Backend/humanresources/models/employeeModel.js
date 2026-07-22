@@ -139,7 +139,6 @@ exports.getById = async (id) => {
     return rows[0] || null;
 };
 
-// ... (panatilihin ang ibang functions tulad ng getEmployees, emailExists, getById)
 
 exports.create = async (connection, employee) => {
     const [result] = await connection.query(

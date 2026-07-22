@@ -140,6 +140,10 @@ function Sidebar({ collapsed, setCollapsed }) {
             openSubmenu={openSubmenu}
             toggleSubmenu={toggleSubmenu}
           >
+            <SidebarMenuItem onClick={() => navigate("/reports/audit-trail")}>
+              Audit Trail Report
+            </SidebarMenuItem>
+
             <SidebarMenuItem onClick={() => navigate("/reports/attendance")}>
               Attendance Report
             </SidebarMenuItem>

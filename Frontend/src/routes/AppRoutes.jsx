@@ -27,6 +27,9 @@ import PositionForm from "@/pages/humanresources/position/PositionForm";
 import Genders from "@/pages/humanresources/gender/Genders";
 import GenderForm from "@/pages/humanresources/gender/GenderForm";
 
+// Reports
+import AuditTrailReport from "@/pages/reports/auditTrail/AuditTrailReport";
+
 const router = createBrowserRouter(
     createRoutesFromElements(
         <Route>
@@ -182,7 +185,14 @@ const router = createBrowserRouter(
                     Reports
                 ========================= */}
 
-                {/* Report routes go here */}
+                <Route
+                    path="/reports/audit-trail"
+                    element={
+                        <ProtectedRoute>
+                            <AuditTrailReport />
+                        </ProtectedRoute>
+                    }
+                />
 
                 {/* =========================
                     Administration
