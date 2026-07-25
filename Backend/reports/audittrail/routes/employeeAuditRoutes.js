@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const employeeAuditController = require("@reports/controllers/employeeAuditController");
+const employeeAuditController = require("../controllers/employeeAuditController");
 const authMiddleware = require("@shared/middleware/authMiddleware");
 
 router.get(

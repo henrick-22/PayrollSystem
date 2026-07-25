@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import useEmployees from "@/hooks/lookup/useEmployees";
 import useDepartments from "@/hooks/lookup/useDepartments";
 import usePositions from "@/hooks/lookup/usePositions";
+import api from "@/api";
 
 const AuditTrailReport = () => {
     const [selectedModule, setSelectedModule] = useState("employee");
@@ -96,26 +97,34 @@ const AuditTrailReport = () => {
         }
     };
 
-    const handlePreviewPdf = () => {
-        const token = localStorage.getItem("token") || sessionStorage.getItem("token"); 
-        const queryParams = new URLSearchParams({
-            dateFrom: filters.dateFrom,
-            dateTo: filters.dateTo,
-            subFilterId: filters.subFilterId,
-            token: token
-        });
-        window.open(`http://localhost:5000/api/reports/audit-trail/employee?${queryParams.toString()}`, "_blank");
+    const handlePreviewPdf = async () => {
+        try {
+            const response = await api.get("/reports/audit-trail/employee", {
+                params: {
+                    dateFrom: filters.dateFrom,
+                    dateTo: filters.dateTo,
+                    subFilterId: filters.subFilterId
+                },
+                responseType: "blob",
+            });
+
+            const blob = new Blob([response.data], { type: "application/pdf" });
+            const fileUrl = window.URL.createObjectURL(blob);
+
+            window.open(fileUrl, "_blank");
+
+        } catch (error) {
+            alert("Unauthorized or failed to generate PDF preview.");
+        }
     };
 
     return (
         <div className="container-fluid p-4 d-flex flex-column" style={{ height: "calc(100vh - 90px)" }}>
             
-            {/* Title */}
             <div className="flex-shrink-0 mb-3">
                 <h3>Audit Trail Report</h3>
             </div>
 
-            {/* --- 1. SELECTIONS  --- */}
             <div className="flex-grow-1 overflow-auto pe-2 mb-3">
                 <div className="d-flex flex-column gap-3 w-100">
                     
@@ -155,7 +164,6 @@ const AuditTrailReport = () => {
                 </div>
             </div>
 
-            {/* --- 2. FILTERING SECTION NA NAKA-DOCK SA FOOTER --- */}
             <div className="flex-shrink-0 card shadow-sm p-3 bg-white mt-auto border-top">
                 <div className="row g-3 align-items-end">
                     <div className="col-md-3">

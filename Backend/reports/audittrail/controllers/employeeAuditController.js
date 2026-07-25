@@ -1,12 +1,11 @@
 const puppeteer = require("puppeteer");
-const employeeAuditService = require("@reports/services/employeeAuditService");
+const employeeAuditService = require("@reports/audittrail/services/employeeAuditService");
 
 const Response = require("@shared/utils/response");
 const handleError = require("@shared/utils/errorHandler");
 
 exports.previewEmployeeAuditPdf = async (req, res) => {
     try {
-        
         const { dateFrom, dateTo, subFilterId } = req.query;
 
         const logs = await employeeAuditService.getEmployeeAuditLogs({
@@ -30,13 +29,20 @@ exports.previewEmployeeAuditPdf = async (req, res) => {
                         
                         if (typeof data === "object" && data !== null) {
                             let result = [];
-                            if (data.id) result.push(`ID: ${data.id}`);
-                            if (data.first_name) result.push(`First Name: ${data.first_name}`);
-                            if (data.last_name) result.push(`Last Name: ${data.last_name}`);
-                            if (data.email) result.push(`Email: ${data.email}`);
-                            if (data.salary) result.push(`Salary: ${data.salary}`);
                             
-                            return result.length > 0 ? result.join("<br>") : JSON.stringify(data);
+                            for (const [key, value] of Object.entries(data)) {
+                                if (key === 'id') continue;
+                                if (value === null || value === undefined || value === "") continue;
+
+                                const formattedKey = key
+                                    .split('_')
+                                    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                                    .join(' ');
+
+                                result.push(`${formattedKey}: ${value}`);
+                            }
+                            
+                            return result.length > 0 ? result.join("<br>") : "-";
                         }
                         
                         return String(val);
@@ -125,14 +131,12 @@ exports.previewEmployeeAuditPdf = async (req, res) => {
                 <div class="report-header">
                     <h2>SYSTEM AUDIT TRAIL REPORT</h2>
                     <p>Module: HUMAN RESOURCES — EMPLOYEE RECORDS</p>
-                    <!-- Pinalitan din para petsa lang ang ipakita -->
                     <p>Generated on: ${currentDateOnly}</p>
                 </div>
 
                 <table class="table">
                     <thead>
                         <tr>
-                            <!-- Pinalitan ang column header mula Date/Time patungong Date -->
                             <th style="width: 20%;">Date</th>
                             <th style="width: 15%;">User</th>
                             <th style="width: 10%;">Action</th>
