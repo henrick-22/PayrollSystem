@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react"; // 1. I-import ang useEffect
-import { Outlet, useLocation } from "react-router-dom"; // 2. I-import ang useLocation
+import { useState, useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "@/components/Sidebar";
 import Topbar from "@/components/Topbar";
 
@@ -9,8 +9,7 @@ function MainLayout() {
     const [search, setSearch] = useState("");
     
     const location = useLocation();
-
-  
+ 
     useEffect(() => {
         setSearch("");
         setSearchInput("");
@@ -35,6 +34,7 @@ function MainLayout() {
                         context={{
                             search,
                             setSearch,
+                            searchInput,
                             setSearchInput
                         }}
                     />

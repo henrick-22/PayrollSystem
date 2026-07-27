@@ -1,10 +1,13 @@
 import React, { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import useEmployees from "@/hooks/lookup/useEmployees";
 import useDepartments from "@/hooks/lookup/useDepartments";
 import usePositions from "@/hooks/lookup/usePositions";
 import api from "@/api";
 
 const AuditTrailReport = () => {
+    const { searchInput = "" } = useOutletContext();
+
     const [selectedModule, setSelectedModule] = useState("employee");
     const [filters, setFilters] = useState({
         dateFrom: "1800-01-01", 
@@ -99,7 +102,7 @@ const AuditTrailReport = () => {
 
     const handlePreviewPdf = async () => {
         try {
-            const response = await api.get("/reports/audit-trail/employee", {
+            const response = await api.get(`/reports/audit-trail/${selectedModule}`, {
                 params: {
                     dateFrom: filters.dateFrom,
                     dateTo: filters.dateTo,
@@ -110,13 +113,36 @@ const AuditTrailReport = () => {
 
             const blob = new Blob([response.data], { type: "application/pdf" });
             const fileUrl = window.URL.createObjectURL(blob);
-
             window.open(fileUrl, "_blank");
 
         } catch (error) {
             alert("Unauthorized or failed to generate PDF preview.");
         }
     };
+
+    const modulesData = [
+        {
+            id: 'employee',
+            title: 'Employee',
+            description: 'View the audit history of employee records, including creation, updates, deletions, and changes made by users.'
+        },
+        {
+            id: 'department',
+            title: 'Department',
+            description: 'View all audit activities related to department records, including additions, modifications, and deletions.'
+        },
+        {
+            id: 'position',
+            title: 'Position',
+            description: 'Review the audit trail for position records, including all changes and actions performed by authorized users.'
+        }
+    ];
+
+    const searchTerm = searchInput.toLowerCase().trim();
+    const filteredModules = modulesData.filter((mod) => {
+        if (!searchTerm) return true;
+        return mod.title.toLowerCase().includes(searchTerm) || mod.description.toLowerCase().includes(searchTerm);
+    });
 
     return (
         <div className="container-fluid p-4 d-flex flex-column" style={{ height: "calc(100vh - 90px)" }}>
@@ -128,38 +154,25 @@ const AuditTrailReport = () => {
             <div className="flex-grow-1 overflow-auto pe-2 mb-3">
                 <div className="d-flex flex-column gap-3 w-100">
                     
-                    <div 
-                        className={`card p-3 shadow-sm border w-100 ${selectedModule === 'employee' ? 'border-primary bg-light' : ''}`}
-                        onClick={() => handleCardSelect('employee')}
-                        style={{ cursor: 'pointer' }}
-                    >
-                        <h5 className="fw-bold mb-1">Employee</h5>
-                        <p className="text-muted small mb-0">
-                            View the audit history of employee records, including creation, updates, deletions, and changes made by users.
-                        </p>
-                    </div>
-
-                    <div 
-                        className={`card p-3 shadow-sm border w-100 ${selectedModule === 'department' ? 'border-primary bg-light' : ''}`}
-                        onClick={() => handleCardSelect('department')}
-                        style={{ cursor: 'pointer' }}
-                    >
-                        <h5 className="fw-bold mb-1">Department</h5>
-                        <p className="text-muted small mb-0">
-                            View all audit activities related to department records, including additions, modifications, and deletions.
-                        </p>
-                    </div>
-
-                    <div 
-                        className={`card p-3 shadow-sm border w-100 ${selectedModule === 'position' ? 'border-primary bg-light' : ''}`}
-                        onClick={() => handleCardSelect('position')}
-                        style={{ cursor: 'pointer' }}
-                    >
-                        <h5 className="fw-bold mb-1">Position</h5>
-                        <p className="text-muted small mb-0">
-                            Review the audit trail for position records, including all changes and actions performed by authorized users.
-                        </p>
-                    </div>
+                    {filteredModules.length > 0 ? (
+                        filteredModules.map((mod) => (
+                            <div 
+                                key={mod.id}
+                                className={`card p-3 shadow-sm border w-100 ${selectedModule === mod.id ? 'border-primary bg-light' : ''}`}
+                                onClick={() => handleCardSelect(mod.id)}
+                                style={{ cursor: 'pointer' }}
+                            >
+                                <h5 className="fw-bold mb-1">{mod.title}</h5>
+                                <p className="text-muted small mb-0">
+                                    {mod.description}
+                                </p>
+                            </div>
+                        ))
+                    ) : (
+                        <div className="text-muted text-center py-4">
+                            No matching module found.
+                        </div>
+                    )}
 
                 </div>
             </div>

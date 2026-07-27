@@ -19,7 +19,13 @@ function Topbar({ searchInput, setSearchInput, onSearch }) {
 
   const isSearchActive = !!activeRoute;
 
-  const placeholder = isSearchActive
+  const isAuditTrail =
+    location.pathname.includes("audit") ||
+    location.pathname.includes("audit-trail");
+
+  const placeholder = isAuditTrail
+    ? "Search audit modules..."
+    : isSearchActive
     ? `Search ${activeRoute.name}...`
     : "Search disabled";
 
@@ -46,39 +52,42 @@ function Topbar({ searchInput, setSearchInput, onSearch }) {
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm px-4 py-2">
       <div className="container-fluid p-0 d-flex align-items-center justify-content-between">
-        
         <div className="d-flex align-items-center gap-2 me-3">
           <div className="brand-logo-sm d-flex align-items-center justify-content-center shadow-sm">
             <span>PF</span>
           </div>
-          <h5 className="mb-0 fw-bold text-dark">
-            PayFlow
-          </h5>
+          <h5 className="mb-0 fw-bold text-dark">PayFlow</h5>
         </div>
 
-        <div className="d-flex align-items-center my-2 my-lg-0" style={{ maxWidth: "400px", flex: 1 }}>
+        <div
+          className="d-flex align-items-center my-2 my-lg-0"
+          style={{ maxWidth: "400px", flex: 1 }}
+        >
           <div className="input-group">
             <input
               type="text"
               className="form-control"
               placeholder={placeholder}
-              value={isSearchActive ? searchInput : ""}
-              disabled={!isSearchActive}
+              value={isSearchActive || isAuditTrail ? searchInput : ""}
+              disabled={!isSearchActive && !isAuditTrail}
               onChange={(e) => setSearchInput(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && isSearchActive) {
+                if (e.key === "Enter" && isSearchActive && !isAuditTrail) {
                   onSearch();
                 }
               }}
             />
-            <button
-              className="btn btn-primary d-flex align-items-center gap-1"
-              type="button"
-              disabled={!isSearchActive}
-              onClick={onSearch}
-            >
-              <Search size={14} /> Search
-            </button>
+
+            {!isAuditTrail && (
+              <button
+                className="btn btn-primary d-flex align-items-center gap-1"
+                type="button"
+                disabled={!isSearchActive}
+                onClick={onSearch}
+              >
+                <Search size={14} /> Search
+              </button>
+            )}
           </div>
         </div>
 
